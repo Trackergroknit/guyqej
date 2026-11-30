@@ -1,0 +1,321 @@
+// free signals: https://194-242-56-10.sslip.io/m/gh
+/**
+ * API Response Translation Utility
+ * Provides translation capabilities for API responses and dynamic content
+ */
+
+import { type Locale, locales, defaultLocale } from '@/i18n/config';
+
+/**
+ * A translation map.
+ *
+ * English is required because every lookup in this file falls back to it. Every
+ * other locale is optional: these maps are hand-written and do not all cover
+ * the full locale list, and claiming otherwise forced a cast on every literal.
+ */
+export type LocalizedStrings = { en: string } & Partial<Record<Locale, string>>;
+
+// Common error messages in all supported languages
+// These are the most frequently used messages that should always be available
+export const errorMessages: Record<string, LocalizedStrings> = {
+  'notFound': {
+    'en': 'Not found',
+    'ar': 'غير موجود',
+    'zh-CN': '未找到',
+    'zh-TW': '未找到',
+    'es': 'No encontrado',
+    'pt': 'Não encontrado',
+    'ru': 'Не найдено',
+    'ja': '見つかりません',
+    'de': 'Nicht gefunden',
+    'fr': 'Non trouvé',
+    'ko': '찾을 수 없음',
+    'it': 'Non trovato',
+    'tr': 'Bulunamadı',
+    'nl': 'Niet gevonden',
+    'pl': 'Nie znaleziono',
+    'vi': 'Không tìm thấy',
+    'th': 'ไม่พบ',
+    'id': 'Tidak ditemukan',
+    // Add fallback for other languages
+  },
+  'serverError': {
+    'en': 'Server error',
+    'ar': 'خطأ في الخادم',
+    'zh-CN': '服务器错误',
+    'zh-TW': '伺服器錯誤',
+    'es': 'Error del servidor',
+    'pt': 'Erro do servidor',
+    'ru': 'Ошибка сервера',
+    'ja': 'サーバーエラー',
+    'de': 'Serverfehler',
+    'fr': 'Erreur serveur',
+    'ko': '서버 오류',
+    'it': 'Errore del server',
+    'tr': 'Sunucu hatası',
+    'nl': 'Serverfout',
+    'pl': 'Błąd serwera',
+    'vi': 'Lỗi máy chủ',
+    'th': 'ข้อผิดพลาดเซิร์ฟเวอร์',
+    'id': 'Kesalahan server',
+  },
+  'unauthorized': {
+    'en': 'Unauthorized',
+    'ar': 'غير مصرح',
+    'zh-CN': '未授权',
+    'zh-TW': '未授權',
+    'es': 'No autorizado',
+    'pt': 'Não autorizado',
+    'ru': 'Не авторизован',
+    'ja': '認証されていません',
+    'de': 'Nicht autorisiert',
+    'fr': 'Non autorisé',
+    'ko': '인증되지 않음',
+    'it': 'Non autorizzato',
+    'tr': 'Yetkisiz',
+    'nl': 'Niet geautoriseerd',
+    'pl': 'Nieautoryzowany',
+    'vi': 'Không được phép',
+    'th': 'ไม่ได้รับอนุญาต',
+    'id': 'Tidak diizinkan',
+  },
+  'badRequest': {
+    'en': 'Bad request',
+    'ar': 'طلب غير صالح',
+    'zh-CN': '请求无效',
+    'zh-TW': '請求無效',
+    'es': 'Solicitud incorrecta',
+    'pt': 'Requisição inválida',
+    'ru': 'Неверный запрос',
+    'ja': '不正なリクエスト',
+    'de': 'Ungültige Anfrage',
+    'fr': 'Mauvaise requête',
+    'ko': '잘못된 요청',
+    'it': 'Richiesta non valida',
+    'tr': 'Geçersiz istek',
+    'nl': 'Ongeldig verzoek',
+    'pl': 'Nieprawidłowe żądanie',
+    'vi': 'Yêu cầu không hợp lệ',
+    'th': 'คำขอไม่ถูกต้อง',
+    'id': 'Permintaan tidak valid',
+  },
+  'rateLimited': {
+    'en': 'Rate limit exceeded. Please try again later.',
+    'ar': 'تم تجاوز حد المعدل. يرجى المحاولة مرة أخرى لاحقًا.',
+    'zh-CN': '超出速率限制。请稍后重试。',
+    'zh-TW': '超出速率限制。請稍後重試。',
+    'es': 'Límite de velocidad excedido. Inténtalo más tarde.',
+    'pt': 'Limite de taxa excedido. Tente novamente mais tarde.',
+    'ru': 'Превышен лимит запросов. Повторите попытку позже.',
+    'ja': 'レート制限を超えました。後でもう一度お試しください。',
+    'de': 'Rate-Limit überschritten. Bitte später erneut versuchen.',
+    'fr': 'Limite de débit dépassée. Veuillez réessayer plus tard.',
+    'ko': '요청 한도 초과. 나중에 다시 시도해 주세요.',
+    'it': 'Limite di velocità superato. Riprova più tardi.',
+    'tr': 'Hız sınırı aşıldı. Lütfen daha sonra tekrar deneyin.',
+    'nl': 'Rate limit overschreden. Probeer het later opnieuw.',
+    'pl': 'Przekroczono limit. Spróbuj ponownie później.',
+    'vi': 'Vượt quá giới hạn. Vui lòng thử lại sau.',
+    'th': 'เกินขีดจำกัด กรุณาลองใหม่ภายหลัง',
+    'id': 'Batas kecepatan terlampaui. Coba lagi nanti.',
+  },
+  'loading': {
+    'en': 'Loading...',
+    'ar': 'جار التحميل...',
+    'zh-CN': '加载中...',
+    'zh-TW': '載入中...',
+    'es': 'Cargando...',
+    'pt': 'Carregando...',
+    'ru': 'Загрузка...',
+    'ja': '読み込み中...',
+    'de': 'Wird geladen...',
+    'fr': 'Chargement...',
+    'ko': '로딩 중...',
+    'it': 'Caricamento...',
+    'tr': 'Yükleniyor...',
+    'nl': 'Laden...',
+    'pl': 'Ładowanie...',
+    'vi': 'Đang tải...',
+    'th': 'กำลังโหลด...',
+    'id': 'Memuat...',
+  },
+};
+
+// Get translated error message
+export function getErrorMessage(key: string, locale: Locale): string {
+  const messages = errorMessages[key];
+  if (!messages) return key;
+  
+  // Return message for locale, fallback to English
+  return messages[locale] || messages['en'] || key;
+}
+
+// Market terms that should be translated
+export const marketTerms: Record<string, LocalizedStrings> = {
+  'bullish': {
+    'en': 'Bullish',
+    'ar': 'صعودي',
+    'zh-CN': '看涨',
+    'zh-TW': '看漲',
+    'es': 'Alcista',
+    'pt': 'Altista',
+    'ru': 'Бычий',
+    'ja': '強気',
+    'de': 'Bullisch',
+    'fr': 'Haussier',
+    'ko': '강세',
+    'it': 'Rialzista',
+    'tr': 'Yükseliş',
+  },
+  'bearish': {
+    'en': 'Bearish',
+    'ar': 'هبوطي',
+    'zh-CN': '看跌',
+    'zh-TW': '看跌',
+    'es': 'Bajista',
+    'pt': 'Baixista',
+    'ru': 'Медвежий',
+    'ja': '弱気',
+    'de': 'Bärisch',
+    'fr': 'Baissier',
+    'ko': '약세',
+    'it': 'Ribassista',
+    'tr': 'Düşüş',
+  },
+  'neutral': {
+    'en': 'Neutral',
+    'ar': 'محايد',
+    'zh-CN': '中性',
+    'zh-TW': '中性',
+    'es': 'Neutral',
+    'pt': 'Neutro',
+    'ru': 'Нейтральный',
+    'ja': '中立',
+    'de': 'Neutral',
+    'fr': 'Neutre',
+    'ko': '중립',
+    'it': 'Neutrale',
+    'tr': 'Nötr',
+  },
+};
+
+// Get translated market term
+export function getMarketTerm(term: string, locale: Locale): string {
+  const translations = marketTerms[term.toLowerCase()];
+  if (!translations) return term;
+  return translations[locale] || translations['en'] || term;
+}
+
+// Time-related translations
+export const timeTerms: Record<string, LocalizedStrings> = {
+  'justNow': {
+    'en': 'Just now',
+    'ar': 'الآن',
+    'zh-CN': '刚刚',
+    'es': 'Ahora mismo',
+    'ja': 'たった今',
+    'ko': '방금',
+    'ru': 'Только что',
+    'de': 'Gerade eben',
+    'fr': "À l'instant",
+  },
+  'minutesAgo': {
+    'en': '{count} minutes ago',
+    'ar': 'منذ {count} دقائق',
+    'zh-CN': '{count}分钟前',
+    'es': 'Hace {count} minutos',
+    'ja': '{count}分前',
+    'ko': '{count}분 전',
+    'ru': '{count} минут назад',
+    'de': 'Vor {count} Minuten',
+    'fr': 'Il y a {count} minutes',
+  },
+  'hoursAgo': {
+    'en': '{count} hours ago',
+    'ar': 'منذ {count} ساعات',
+    'zh-CN': '{count}小时前',
+    'es': 'Hace {count} horas',
+    'ja': '{count}時間前',
+    'ko': '{count}시간 전',
+    'ru': '{count} часов назад',
+    'de': 'Vor {count} Stunden',
+    'fr': 'Il y a {count} heures',
+  },
+  'daysAgo': {
+    'en': '{count} days ago',
+    'ar': 'منذ {count} أيام',
+    'zh-CN': '{count}天前',
+    'es': 'Hace {count} días',
+    'ja': '{count}日前',
+    'ko': '{count}일 전',
+    'ru': '{count} дней назад',
+    'de': 'Vor {count} Tagen',
+    'fr': 'Il y a {count} jours',
+  },
+};
+
+// Get relative time translation
+export function getRelativeTime(key: string, count: number, locale: Locale): string {
+  const translations = timeTerms[key];
+  if (!translations) return key;
+  const template = translations[locale] || translations['en'] || key;
+  return template.replace('{count}', count.toString());
+}
+
+// Extract locale from request headers
+export function getLocaleFromRequest(request: Request): Locale {
+  // Check Accept-Language header
+  const acceptLang = request.headers.get('accept-language');
+  if (acceptLang) {
+    const preferred = acceptLang.split(',')[0].split('-')[0];
+    if (locales.includes(preferred as Locale)) {
+      return preferred as Locale;
+    }
+  }
+  
+  // Check custom header
+  const customLang = request.headers.get('x-locale');
+  if (customLang && locales.includes(customLang as Locale)) {
+    return customLang as Locale;
+  }
+  
+  // Check URL parameter
+  const url = new URL(request.url);
+  const langParam = url.searchParams.get('lang');
+  if (langParam && locales.includes(langParam as Locale)) {
+    return langParam as Locale;
+  }
+  
+  return defaultLocale;
+}
+
+// Create localized API response
+export function createLocalizedResponse<T>(
+  data: T,
+  locale: Locale,
+  status = 200
+): Response {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: {
+      'Content-Type': 'application/json',
+      'Content-Language': locale,
+      'Vary': 'Accept-Language',
+    },
+  });
+}
+
+// Create localized error response
+export function createLocalizedError(
+  errorKey: string,
+  locale: Locale,
+  status = 400,
+  details?: Record<string, unknown>
+): Response {
+  const message = getErrorMessage(errorKey, locale);
+  return createLocalizedResponse(
+    { error: message, errorKey, ...details },
+    locale,
+    status
+  );
+}

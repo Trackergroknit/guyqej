@@ -1,0 +1,58 @@
+{
+  "name": "@nirholas/crypto-news",
+  "version": "1.0.0",
+  "description": "TypeScript SDK for the Crypto Data Aggregator news API, no API key required",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "type": "module",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsup src/index.ts --format cjs,esm --dts --clean",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "crypto",
+    "news",
+    "api",
+    "bitcoin",
+    "defi",
+    "ethereum",
+    "blockchain",
+    "cryptocurrency",
+    "free",
+    "typescript",
+    "sdk"
+  ],
+  "author": "nirholas",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nirholas/crypto-data-aggregator.git"
+  },
+  "bugs": {
+    "url": "https://github.com/nirholas/crypto-data-aggregator/issues"
+  },
+  "homepage": "https://github.com/nirholas/crypto-data-aggregator#readme",
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsup": "^8.0.0",
+    "typescript": "^7.0.2",
+    "vitest": "^4.0.16"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

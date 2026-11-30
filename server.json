@@ -1,0 +1,42 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.nirholas/crypto-data-aggregator",
+  "title": "Crypto Data Aggregator",
+  "description": "Crypto prices, market data, DeFi TVL and the Fear and Greed Index for AI agents",
+  "license": "MIT",
+  "authors": [
+    {
+      "name": "nich",
+      "url": "https://github.com/nirholas"
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/nirholas/crypto-data-aggregator",
+    "source": "github"
+  },
+  "version": "1.0.1",
+  "websiteUrl": "https://crypto-data-aggregator.modelcontextprotocol.name",
+  "links": {
+    "homepage": "https://crypto-data-aggregator.modelcontextprotocol.name",
+    "bugs": "https://github.com/nirholas/crypto-data-aggregator/issues"
+  },
+  "icons": [
+    {
+      "src": "https://crypto-data-aggregator.modelcontextprotocol.name/favicon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["any"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://modelcontextprotocol.name/mcp/crypto-data-aggregator"
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "keywords": ["crypto", "market-data", "prices", "defi", "tvl", "fear-and-greed", "mcp"],
+      "category": "Data"
+    }
+  }
+}

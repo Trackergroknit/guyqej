@@ -1,0 +1,44 @@
+{
+  "name": "@nirholas/free-crypto-news-mcp",
+  "version": "1.0.0",
+  "description": "MCP server for the Crypto Data Aggregator news API: use with Claude Desktop, ChatGPT Developer Mode and other MCP clients",
+  "main": "index.js",
+  "type": "module",
+  "bin": {
+    "free-crypto-news-mcp": "./index.js"
+  },
+  "scripts": {
+    "start": "node http-server.js",
+    "start:http": "node http-server.js",
+    "start:stdio": "node index.js",
+    "dev": "node http-server.js"
+  },
+  "keywords": [
+    "mcp",
+    "crypto",
+    "news",
+    "claude",
+    "chatgpt",
+    "ai",
+    "developer-mode"
+  ],
+  "author": "nirholas",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nirholas/crypto-data-aggregator.git",
+    "directory": "mcp"
+  },
+  "homepage": "https://crypto-data-aggregator.modelcontextprotocol.name",
+  "bugs": {
+    "url": "https://github.com/nirholas/crypto-data-aggregator/issues"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2"
+  },
+  "overrides": {
+    "proxy-addr@^2": "^2.0.8",
+    "path-to-regexp@^8": "^8.4.0",
+    "ajv@^8": "^8.18.0"
+  }
+}
