@@ -48,7 +48,7 @@
   "homepage": "https://github.com/nirholas/crypto-data-aggregator#readme",
   "devDependencies": {
     "@types/node": "^26.6.11",
-    "tsup": "^8.0.0",
+    "tsup": "^9.0.0",
     "typescript": "^7.0.2",
     "vitest": "^4.0.16"
   },
